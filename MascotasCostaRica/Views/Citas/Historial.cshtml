@@ -1,0 +1,36 @@
+@model List<CitaDto>
+@{
+    var mascota = (MascotaDto)ViewBag.Mascota;
+    ViewData["Title"] = $"Historial de {mascota.Nombre}";
+}
+
+<div class="encabezado">
+    <div>
+        <h1>Historial de @mascota.Nombre</h1>
+        <p>@mascota.Especie, @mascota.Edad año(s) - Dueño: @mascota.NombreDuenno</p>
+    </div>
+    <a class="btn btn-success" asp-action="Agendar" asp-route-mascotaId="@mascota.Id">+ Agendar cita</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="vacio">Esta mascota no tiene citas registradas.</div>
+}
+else
+{
+    <div class="rejilla">
+        @foreach (var cita in Model)
+        {
+            <div class="tarjeta">
+                <div class="fecha-bloque">
+                    <div class="mes">@cita.Fecha.ToString("MMM yyyy", new System.Globalization.CultureInfo("es-CR"))</div>
+                    <div class="dia">@cita.Fecha.Day</div>
+                    <div class="hora">@cita.Fecha.ToString("HH:mm")</div>
+                </div>
+                <h3>@cita.Motivo</h3>
+            </div>
+        }
+    </div>
+}
+
+<a class="btn btn-outline-secondary mt-4" asp-controller="Mascotas" asp-action="Index" asp-route-duennoId="@mascota.DuennoId">← Volver a mascotas</a>

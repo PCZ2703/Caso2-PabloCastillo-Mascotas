@@ -1,0 +1,14 @@
+@model DuennoDto
+@{
+    ViewData["Title"] = "Nuevo dueño";
+}
+
+<h2>Nuevo dueño</h2>
+
+<form asp-action="Crear" method="post" class="formulario">
+    <partial name="_Formulario" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

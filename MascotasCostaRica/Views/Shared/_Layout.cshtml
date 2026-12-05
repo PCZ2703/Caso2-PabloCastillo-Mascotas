@@ -1,0 +1,47 @@
+@{
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Activo(string nombre) => controlador == nombre ? "activo" : "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Mascotas Costa Rica</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app">
+        <aside class="lateral">
+            <a class="marca" asp-controller="Home" asp-action="Index">Mascotas<br /><span>Costa Rica</span></a>
+            <a class="enlace @Activo("Home")" asp-controller="Home" asp-action="Index"> Inicio</a>
+            <a class="enlace @Activo("Duennos")" asp-controller="Duennos" asp-action="Index"> Dueños</a>
+            <a class="enlace @Activo("Mascotas")" asp-controller="Mascotas" asp-action="Index"> Mascotas</a>
+            <a class="enlace @Activo("Citas")" asp-controller="Citas" asp-action="Index"> Citas</a>
+        </aside>
+
+        <main class="contenido" role="main">
+            @if (TempData["Ok"] is string ok)
+            {
+                <div class="alert alert-success">@ok</div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert alert-danger">@error</div>
+            }
+            @if (ViewBag.Error is string errorVista)
+            {
+                <div class="alert alert-danger">@errorVista</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,34 @@
+@model CitaDto
+@{
+    ViewData["Title"] = "Agendar cita";
+}
+
+<h2>Agendar cita</h2>
+
+<form asp-action="Agendar" method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="MascotaId" class="form-label">Mascota</label>
+        <select asp-for="MascotaId" class="form-select" asp-items="(SelectList)ViewBag.Mascotas">
+            <option value="0">Seleccione...</option>
+        </select>
+        <span asp-validation-for="MascotaId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Fecha" class="form-label">Fecha y hora</label>
+        <input asp-for="Fecha" class="form-control" type="datetime-local" />
+        <span asp-validation-for="Fecha" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Motivo" class="form-label">Motivo</label>
+        <input asp-for="Motivo" class="form-control" />
+        <span asp-validation-for="Motivo" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Agendar</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

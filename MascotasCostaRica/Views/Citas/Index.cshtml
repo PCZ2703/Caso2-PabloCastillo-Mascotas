@@ -1,0 +1,38 @@
+@model List<CitaDto>
+@{
+    ViewData["Title"] = "Citas";
+}
+
+<div class="encabezado">
+    <div>
+        <h1>Proximas citas</h1>
+        <p>@Model.Count programada(s), de la mas cercana a la mas lejana</p>
+    </div>
+    <a class="btn btn-success" asp-action="Agendar">+ Agendar cita</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="vacio">No hay citas futuras.</div>
+}
+else
+{
+    <div class="rejilla">
+        @foreach (var cita in Model)
+        {
+            <div class="tarjeta">
+                <div class="fecha-bloque">
+                    <div class="mes">@cita.Fecha.ToString("MMM yyyy", new System.Globalization.CultureInfo("es-CR"))</div>
+                    <div class="dia">@cita.Fecha.Day</div>
+                    <div class="hora">@cita.Fecha.ToString("HH:mm")</div>
+                </div>
+                <h3>@cita.NombreMascota</h3>
+                <div class="dato">@cita.NombreDuenno</div>
+                <div class="dato">@cita.Motivo</div>
+                <div class="acciones">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Historial" asp-route-id="@cita.MascotaId">Ver historial</a>
+                </div>
+            </div>
+        }
+    </div>
+}

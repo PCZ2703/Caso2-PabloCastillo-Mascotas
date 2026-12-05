@@ -1,0 +1,28 @@
+@model MascotaDto
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="DuennoId" class="form-label">Dueño</label>
+    <select asp-for="DuennoId" class="form-select" asp-items="(SelectList)ViewBag.Duennos">
+        <option value="0">Seleccione...</option>
+    </select>
+    <span asp-validation-for="DuennoId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Nombre" class="form-label">Nombre</label>
+    <input asp-for="Nombre" class="form-control" />
+    <span asp-validation-for="Nombre" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Especie" class="form-label">Especie</label>
+    <input asp-for="Especie" class="form-control" placeholder="Perro, Gato..." />
+    <span asp-validation-for="Especie" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Edad" class="form-label">Edad (años)</label>
+    <input asp-for="Edad" class="form-control" type="number" min="0" />
+    <span asp-validation-for="Edad" class="text-danger"></span>
+</div>
+<button type="submit" class="btn btn-success">Guardar</button>
+<a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>

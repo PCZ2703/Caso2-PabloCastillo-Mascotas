@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="encabezado">
+    <div>
+        <h1>Bienvenido</h1>
+        <p>Clinica Veterinaria Mascotas Costa Rica</p>
+    </div>
+</div>
+
+<div class="rejilla rejilla-inicio">
+    <a class="tarjeta tarjeta-inicio" asp-controller="Duennos" asp-action="Index">
+        <h3>Dueños</h3>
+        <p>Registrar, editar y consultar a los dueños de las mascotas.</p>
+    </a>
+    <a class="tarjeta tarjeta-inicio" asp-controller="Mascotas" asp-action="Index">
+        <h3>Mascotas</h3>
+        <p>Mascotas por dueño, con acceso a su historial medico.</p>
+    </a>
+    <a class="tarjeta tarjeta-inicio" asp-controller="Citas" asp-action="Index">
+        <h3>Citas</h3>
+        <p>Proximas citas ordenadas por fecha y agenda de nuevas citas.</p>
+    </a>
+</div>

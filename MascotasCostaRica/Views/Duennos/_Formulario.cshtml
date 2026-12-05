@@ -1,0 +1,16 @@
+@model DuennoDto
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Nombre" class="form-label">Nombre</label>
+    <input asp-for="Nombre" class="form-control" />
+    <span asp-validation-for="Nombre" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Telefono" class="form-label">Telefono (8 digitos)</label>
+    <input asp-for="Telefono" class="form-control" inputmode="numeric" maxlength="8" />
+    <span asp-validation-for="Telefono" class="text-danger"></span>
+</div>
+<button type="submit" class="btn btn-success">Guardar</button>
+<a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>

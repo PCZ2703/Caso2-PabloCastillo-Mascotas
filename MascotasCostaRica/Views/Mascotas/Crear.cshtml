@@ -1,0 +1,14 @@
+@model MascotaDto
+@{
+    ViewData["Title"] = "Nueva mascota";
+}
+
+<h2>Nueva mascota</h2>
+
+<form asp-action="Crear" method="post" class="formulario">
+    <partial name="_Formulario" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

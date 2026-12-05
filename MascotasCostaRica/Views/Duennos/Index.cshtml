@@ -1,0 +1,36 @@
+@model List<DuennoDto>
+@{
+    ViewData["Title"] = "Dueños";
+}
+
+<div class="encabezado">
+    <div>
+        <h1>Dueños</h1>
+        <p>@Model.Count registrado(s)</p>
+    </div>
+    <a class="btn btn-success" asp-action="Crear">+ Nuevo dueño</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="vacio">No hay dueños registrados todavia.</div>
+}
+else
+{
+    <div class="rejilla">
+        @foreach (var duenno in Model)
+        {
+            <div class="tarjeta">
+                <h3>@duenno.Nombre</h3>
+                <div class="dato">@duenno.Telefono</div>
+                <div class="acciones">
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="Mascotas" asp-action="Index" asp-route-duennoId="@duenno.Id">Mascotas</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Editar" asp-route-id="@duenno.Id">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@duenno.Id" method="post" onsubmit="return confirm('Eliminar a este duenno?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,46 @@
+@model List<MascotaDto>
+@{
+    ViewData["Title"] = "Mascotas";
+    int? duennoId = ViewBag.DuennoId as int?;
+}
+
+<div class="encabezado">
+    <div>
+        <h1>Mascotas</h1>
+        <p>@Model.Count registrada(s)</p>
+    </div>
+    <a class="btn btn-success" asp-action="Crear" asp-route-duennoId="@duennoId">+ Nueva mascota</a>
+</div>
+
+<form method="get" class="d-flex gap-2 mb-4" style="max-width: 520px;">
+    <select name="duennoId" class="form-select" asp-items="(SelectList)ViewBag.Duennos">
+        <option value="">Todos los dueños</option>
+    </select>
+    <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="vacio">No hay mascotas registradas.</div>
+}
+else
+{
+    <div class="rejilla">
+        @foreach (var mascota in Model)
+        {
+            <div class="tarjeta">
+                <h3>@mascota.Nombre</h3>
+                <div class="dato">@mascota.Especie - @mascota.Edad año(s)</div>
+                <div class="dato">@mascota.NombreDuenno</div>
+                <div class="acciones">
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="Citas" asp-action="Historial" asp-route-id="@mascota.Id">Historial</a>
+                    <a class="btn btn-sm btn-outline-success" asp-controller="Citas" asp-action="Agendar" asp-route-mascotaId="@mascota.Id">Agendar cita</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Editar" asp-route-id="@mascota.Id">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@mascota.Id" asp-route-duennoId="@duennoId" method="post" onsubmit="return confirm('Eliminar esta mascota?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
